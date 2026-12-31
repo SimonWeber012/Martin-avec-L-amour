@@ -1,0 +1,55 @@
+
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}.cs{margin-top:3rem;padding-top:2rem;border-top:1px solid #aab3dd55;color:var(--soft);font-size:1.15rem}
+</style>
+<title>Novoroční přání pro tebe</title>
+<meta name="claude:search" content="Novoroční přání v češtině s osobním vzkazem pro blízkého člověka. Tmavá noční obloha s ohňostrojem a zlatý nadpis. Přáníčko k roku 2027.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500&display=swap">
+<style>
+/* jedna noční podoba: nadpis, pod ním vzkaz, ohňostroj na pozadí */
+:root{--night:#0e1533;--text:#eef0fb;--gold:#f2c46d;--rose:#ef8fa8;--soft:#aab3dd;color-scheme:dark}
+html,body{min-height:100%}
+body{background:var(--night);color:var(--text);font:500 1.4rem/1.65 "Cormorant Garamond",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
+main{position:relative;max-width:34rem;margin:0 auto;padding-block:3.5rem;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));text-align:center}
+h1{font:400 clamp(3rem,14vw,4.8rem)/1.15 "Great Vibes",cursive;color:var(--gold);margin:0 0 .5rem;text-wrap:balance}
+.year{color:var(--soft);letter-spacing:.5em;margin:0 0 2.5rem;padding-left:.5em}
+p{margin:0 0 1.25rem}
+.end{font:400 2.6rem/1.4 "Great Vibes",cursive;color:var(--rose);margin-top:2rem}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <div lang="fr">
+  <h1>Bonne année</h1>
+  <p class="year">2027</p>
+  <p>Je t'aime très fort.</p>
+  <p>En 2026, j'ai été heureux grâce à toi. Tu me l'as rendue vraiment belle.</p>
+  <p>Je suis heureux que tu aies été à mes côtés cette année-là. Sur huit milliards de personnes, c'est toi que j'ai rencontrée, et c'est une chance immense.</p>
+  <p class="end">Avec amour,<br>Martin ♥</p>
+  </div>
+  <div class="cs">
+  <p>Všechno nejlepší do nového roku 2027</p>
+  <p>Mám tě moc rád.</p>
+  <p>V roce 2026 jsem byl díky tobě šťastný. Udělala jsi mi ho opravdu hezký.</p>
+  <p>Jsem rád, že jsi v něm byla se mnou. Z osmi miliard lidí jsem potkal právě tebe, a to je obrovské štěstí.</p>
+  </div>
+</main>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');let parts=[],t=0;
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+function burst(){const bx=Math.random()*c.width,by=Math.random()*c.height*.6,col=['#f2c46d','#ef8fa8','#aab3dd'][Math.random()*3|0];
+for(let i=0;i<48;i++){const a=i/48*Math.PI*2,s=1+Math.random()*2;parts.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,col})}}
+function frame(){x.clearRect(0,0,c.width,c.height);if(t++%55===0)burst();
+parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.98;p.life-=.012;x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.col;x.fillRect(p.x,p.y,2.5,2.5)}
+requestAnimationFrame(frame)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame();
+</script>
+</body>
+</html>
